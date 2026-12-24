@@ -1,0 +1,6 @@
+Text Type,Tokens,8K Context,128K Context
+Sentence,14,FITS,FITS
+Paragraph,43,FITS,FITS
+Synthetic Page,841,FITS,FITS
+JSON,41,FITS,FITS
+Tamil,72,FITS,FITS

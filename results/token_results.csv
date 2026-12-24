@@ -1,6 +1,6 @@
 Text Type,Words,Tokens,Words Per Token
 Sentence,12,14,0.857
 Paragraph,37,43,0.86
-Page,740,841,0.88
+Synthetic Page,740,841,0.88
 JSON,14,41,0.341
 Tamil,6,72,0.083

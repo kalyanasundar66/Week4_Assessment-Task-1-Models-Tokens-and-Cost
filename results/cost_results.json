@@ -1,8 +1,12 @@
 {
+    "model": "GPT-6 Luna",
+    "currency": "USD",
+    "price_in_per_million": 0.1,
+    "price_out_per_million": 0.5,
     "daily_input_tokens": 1500000,
     "daily_output_tokens": 400000,
     "monthly_input_tokens": 45000000,
     "monthly_output_tokens": 12000000,
-    "daily_cost_usd": 1.175,
-    "monthly_cost_usd": 35.25
+    "daily_cost_usd": 0.35,
+    "monthly_cost_usd": 10.5
 }
