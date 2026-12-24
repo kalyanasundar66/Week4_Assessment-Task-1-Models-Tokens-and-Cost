@@ -1,5 +1,5 @@
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 
@@ -22,23 +22,7 @@ __pycache__/
 *.log
 .DS_Store
 
-# Test and coverage files
-.pytest_cache/
-.coverage
-htmlcov/
-
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-
 # Testing and coverage
 .pytest_cache/
 .coverage
 htmlcov/
-
-# Environment
-.env
-.env.*
-!.env.example

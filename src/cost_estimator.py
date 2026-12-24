@@ -2,7 +2,8 @@
 """
 Estimate LLM API costs.
 
-Prices are USD per 1 million tokens.
+Prices are illustrative USD assumptions per 1 million tokens.
+They are not verified current prices for any specific provider.
 """
 
 import math
@@ -10,9 +11,12 @@ import math
 
 TOKENS_PER_MILLION = 1_000_000
 
-# GPT-6 Luna standard API pricing.
+# Illustrative pricing assumptions (USD per million tokens).
+# Change these values when using verified provider pricing.
 PRICE_IN = 0.10
 PRICE_OUT = 0.50
+
+MODEL_LABEL = "Illustrative pricing scenario"
 
 
 def validate_token_count(value, field_name):
@@ -37,24 +41,13 @@ def validate_price(value, field_name):
         )
 
 
-def estimate_cost(
+def estimate_cost_breakdown(
     input_tokens,
     output_tokens,
-    price_in,
-    price_out,
+    price_in=PRICE_IN,
+    price_out=PRICE_OUT,
 ):
-    """
-    Calculate total API cost.
-
-    Args:
-        input_tokens: Number of input tokens.
-        output_tokens: Number of output tokens.
-        price_in: USD per million input tokens.
-        price_out: USD per million output tokens.
-
-    Returns:
-        Total estimated cost in USD.
-    """
+    """Calculate separate input, output and total API costs."""
 
     validate_token_count(input_tokens, "input_tokens")
     validate_token_count(output_tokens, "output_tokens")
@@ -70,7 +63,31 @@ def estimate_cost(
         output_tokens / TOKENS_PER_MILLION
     ) * price_out
 
-    return input_cost + output_cost
+    total_cost = input_cost + output_cost
+
+    return {
+        "input_cost_usd": input_cost,
+        "output_cost_usd": output_cost,
+        "total_cost_usd": total_cost,
+    }
+
+
+def estimate_cost(
+    input_tokens,
+    output_tokens,
+    price_in=PRICE_IN,
+    price_out=PRICE_OUT,
+):
+    """Return total estimated API cost in USD."""
+
+    breakdown = estimate_cost_breakdown(
+        input_tokens,
+        output_tokens,
+        price_in,
+        price_out,
+    )
+
+    return breakdown["total_cost_usd"]
 
 
 def calculate_monthly_cost(
@@ -81,7 +98,7 @@ def calculate_monthly_cost(
     price_out=PRICE_OUT,
     days=30,
 ):
-    """Calculate daily and monthly token usage and API cost."""
+    """Calculate per-chat, daily and monthly API usage and costs."""
 
     validate_token_count(chats_per_day, "chats_per_day")
     validate_token_count(input_per_chat, "input_per_chat")
@@ -100,14 +117,24 @@ def calculate_monthly_cost(
     monthly_input = daily_input * days
     monthly_output = daily_output * days
 
-    daily_cost = estimate_cost(
+    # Cost for one chat
+    per_chat = estimate_cost_breakdown(
+        input_per_chat,
+        output_per_chat,
+        price_in,
+        price_out,
+    )
+
+    # Daily cost breakdown
+    daily = estimate_cost_breakdown(
         daily_input,
         daily_output,
         price_in,
         price_out,
     )
 
-    monthly_cost = estimate_cost(
+    # Monthly cost breakdown
+    monthly = estimate_cost_breakdown(
         monthly_input,
         monthly_output,
         price_in,
@@ -116,30 +143,74 @@ def calculate_monthly_cost(
 
     print("\n========== LLM COST ESTIMATION ==========\n")
 
+    print(f"Scenario: {MODEL_LABEL}")
     print(f"Chats per day: {chats_per_day:,}")
-    print(f"Input tokens per day: {daily_input:,}")
-    print(f"Output tokens per day: {daily_output:,}")
 
-    print(f"\nMonthly input tokens: {monthly_input:,}")
-    print(f"Monthly output tokens: {monthly_output:,}")
+    print("\nPricing assumptions per 1M tokens:")
+    print(f"Input price: ${price_in:.4f}")
+    print(f"Output price: ${price_out:.4f}")
 
-    print(f"\nInput price per 1M tokens: ${price_in}")
-    print(f"Output price per 1M tokens: ${price_out}")
+    print("\nPer-chat cost:")
+    print(f"Input cost: ${per_chat['input_cost_usd']:.8f}")
+    print(f"Output cost: ${per_chat['output_cost_usd']:.8f}")
+    print(f"Total cost: ${per_chat['total_cost_usd']:.8f}")
 
-    print(f"\nDaily estimated cost: ${daily_cost:.4f}")
-    print(f"Monthly estimated cost: ${monthly_cost:.2f}")
+    print("\nDaily usage:")
+    print(f"Input tokens: {daily_input:,}")
+    print(f"Output tokens: {daily_output:,}")
+
+    print("\nDaily cost:")
+    print(f"Input cost: ${daily['input_cost_usd']:.4f}")
+    print(f"Output cost: ${daily['output_cost_usd']:.4f}")
+    print(f"Total cost: ${daily['total_cost_usd']:.4f}")
+
+    print("\nMonthly usage:")
+    print(f"Input tokens: {monthly_input:,}")
+    print(f"Output tokens: {monthly_output:,}")
+
+    print("\nMonthly cost:")
+    print(f"Input cost: ${monthly['input_cost_usd']:.4f}")
+    print(f"Output cost: ${monthly['output_cost_usd']:.4f}")
+    print(f"Total cost: ${monthly['total_cost_usd']:.2f}")
 
     return {
-        "model": "GPT-6 Luna",
+        "model": MODEL_LABEL,
         "currency": "USD",
         "price_in_per_million": price_in,
         "price_out_per_million": price_out,
+        "chats_per_day": chats_per_day,
+        "days": days,
+        "input_cost_per_chat_usd": round(
+            per_chat["input_cost_usd"], 8
+        ),
+        "output_cost_per_chat_usd": round(
+            per_chat["output_cost_usd"], 8
+        ),
+        "cost_per_chat_usd": round(
+            per_chat["total_cost_usd"], 8
+        ),
         "daily_input_tokens": daily_input,
         "daily_output_tokens": daily_output,
         "monthly_input_tokens": monthly_input,
         "monthly_output_tokens": monthly_output,
-        "daily_cost_usd": round(daily_cost, 8),
-        "monthly_cost_usd": round(monthly_cost, 8),
+        "daily_input_cost_usd": round(
+            daily["input_cost_usd"], 8
+        ),
+        "daily_output_cost_usd": round(
+            daily["output_cost_usd"], 8
+        ),
+        "daily_cost_usd": round(
+            daily["total_cost_usd"], 8
+        ),
+        "monthly_input_cost_usd": round(
+            monthly["input_cost_usd"], 8
+        ),
+        "monthly_output_cost_usd": round(
+            monthly["output_cost_usd"], 8
+        ),
+        "monthly_cost_usd": round(
+            monthly["total_cost_usd"], 8
+        ),
     }
 
 

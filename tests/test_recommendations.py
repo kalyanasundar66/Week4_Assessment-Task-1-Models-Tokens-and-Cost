@@ -1,4 +1,8 @@
-from src.recommendations import display_recommendations
+
+from src.recommendations import (
+    get_recommendations,
+    display_recommendations,
+)
 
 
 def test_display_recommendations(capsys):
@@ -12,13 +16,31 @@ def test_display_recommendations(capsys):
     assert "Meta Llama 4 Scout" in captured.out
 
 
-def test_recommendations_contain_five_reasons(capsys):
-    display_recommendations()
+def test_recommendations_contain_five_reasons():
+    recommendations = get_recommendations()
 
-    captured = capsys.readouterr()
+    for details in recommendations.values():
+        assert len(details["reasons"]) == 5
 
-    assert "1. " in captured.out
-    assert "2. " in captured.out
-    assert "3. " in captured.out
-    assert "4. " in captured.out
-    assert "5. " in captured.out
+
+def test_recommendations_contain_considerations():
+    recommendations = get_recommendations()
+
+    for details in recommendations.values():
+        assert len(details["considerations"]) >= 3
+
+
+def test_public_recommendation_uses_hosted_api():
+    recommendations = get_recommendations()
+
+    public = recommendations["PUBLIC CUSTOMER-SUPPORT BOT"]
+
+    assert public["deployment"] == "Hosted API"
+
+
+def test_private_recommendation_uses_self_managed_infrastructure():
+    recommendations = get_recommendations()
+
+    private = recommendations["PRIVATE ON-PREMISE TOOL"]
+
+    assert private["deployment"] == "Self-managed infrastructure"

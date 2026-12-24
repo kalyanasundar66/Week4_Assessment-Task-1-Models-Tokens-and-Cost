@@ -1,12 +1,21 @@
 {
-    "model": "GPT-6 Luna",
+    "model": "Illustrative pricing scenario",
     "currency": "USD",
     "price_in_per_million": 0.1,
     "price_out_per_million": 0.5,
+    "chats_per_day": 1000,
+    "days": 30,
+    "input_cost_per_chat_usd": 0.00015,
+    "output_cost_per_chat_usd": 0.0002,
+    "cost_per_chat_usd": 0.00035,
     "daily_input_tokens": 1500000,
     "daily_output_tokens": 400000,
     "monthly_input_tokens": 45000000,
     "monthly_output_tokens": 12000000,
+    "daily_input_cost_usd": 0.15,
+    "daily_output_cost_usd": 0.2,
     "daily_cost_usd": 0.35,
+    "monthly_input_cost_usd": 4.5,
+    "monthly_output_cost_usd": 6.0,
     "monthly_cost_usd": 10.5
 }
