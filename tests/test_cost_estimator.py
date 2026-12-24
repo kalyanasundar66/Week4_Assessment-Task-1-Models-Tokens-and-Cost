@@ -37,3 +37,17 @@ def test_negative_price_rejected():
 def test_zero_days_rejected():
     with pytest.raises(ValueError):
         calculate_monthly_cost(days=0)
+
+def test_invalid_price_type_rejected():
+    with pytest.raises(TypeError):
+        estimate_cost(100, 200, "invalid", 0.50)
+
+
+def test_infinite_price_rejected():
+    with pytest.raises(ValueError):
+        estimate_cost(100, 200, float("inf"), 0.50)
+
+
+def test_nan_price_rejected():
+    with pytest.raises(ValueError):
+        estimate_cost(100, 200, float("nan"), 0.50)

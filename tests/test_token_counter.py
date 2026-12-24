@@ -35,3 +35,7 @@ def test_analysis_returns_five_rows():
 
     assert len(result) == 5
     assert "Words Per Token" in result.columns
+    
+def test_invalid_word_count_input_rejected():
+    with pytest.raises(TypeError):
+        count_words(123)
