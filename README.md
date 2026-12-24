@@ -1,5 +1,3 @@
-
-
 # Models, Tokens and Cost Analysis
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
@@ -35,12 +33,12 @@ The project is developed using Python and includes automated unit tests with pyt
 
 The project compares four major LLM families and their representative models.
 
-| LLM Family | Owner | Representative Model | Model ID / Deployment | Weights | Context Window | Strengths | Official Source |
-|---|---|---|---|---|---|---|---|
-| GPT | OpenAI | GPT-6 Luna | `gpt-6-luna` | Closed | 1,050,000 tokens | Cost-sensitive workloads, API integration, tool calling | [OpenAI Models](https://developers.openai.com/api/docs/models/gpt-6-luna) |
-| Claude | Anthropic | Claude Opus 5.6 | `claude-opus-5-6` | Closed | 1,000,000 tokens | Long-running agentic coding and knowledge work | [Anthropic Models](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
-| Llama | Meta | Llama 4 Scout | Deployment ID depends on runtime | Open-weight | 10M tokens | Multimodal text and image understanding, long-context processing, local deployment | [Meta Llama 4](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4) |
-| Gemini | Google | Gemini 3.8 Flash | `gemini-3.8-flash` | Closed | 1,048,576 tokens | Agentic workflows, coding, interactive video understanding | [Google Gemini](https://docs.cloud.google.com/gemini/platform/models/gemini-3-8-flash) |
+| LLM Family | Owner | Representative Model | Model ID / Deployment | Weights | Context Window | Strengths | Official Source | Verified Date |
+|---|---|---|---|---|---|---|---|---|
+| GPT | OpenAI | GPT-6 Luna | `gpt-6-luna` | Closed | 1,050,000 tokens | Cost-sensitive workloads, API integration, tool calling | [OpenAI Models](https://developers.openai.com/api/docs/models/gpt-6-luna) | 2026-12-24 |
+| Claude | Anthropic | Claude Opus 5.6 | `claude-opus-5-6` | Closed | 1,000,000 tokens | Long-running agentic coding and knowledge work | [Anthropic Models](https://platform.claude.com/docs/en/models/opus-5-6/overview) | 2026-12-24 |
+| Llama | Meta | Llama 4 Scout | Deployment ID depends on runtime | Open-weight | 10M tokens | Multimodal text and image understanding, long-context processing, local deployment | [Meta Llama 4](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4) | 2026-12-24 |
+| Gemini | Google | Gemini 3.8 Flash | `gemini-3.8-flash` | Closed | 1,048,576 tokens | Agentic workflows, coding, interactive video understanding | [Google Gemini](https://docs.cloud.google.com/gemini/platform/models/gemini-3-8-flash) | 2026-12-24 |
 
 **Comparison considerations:**
 
@@ -83,11 +81,29 @@ The results demonstrate that token counts depend on the text and tokenizer. Word
 
 JSON syntax and multilingual text can produce substantially different token-to-word ratios.
 
+**Synthetic Page note:** The page sample is a synthetic, page-like text created by repeating the same paragraph 20 times. It is used to approximate a longer document for token-counting practice; it is not a real scanned or formatted page.
+
 **Important:** The `cl100k_base` encoding is used as a consistent comparison tokenizer. It does not necessarily represent the tokenizer used by every model provider.
 
 ### 2.3 LLM Cost Estimation
 
 The cost estimator calculates estimated expenses using configurable input and output prices.
+
+**Implementation function:**
+
+The `estimate_cost()` function is implemented in `src/cost_estimator.py`.
+
+```python
+def estimate_cost(
+    input_tokens,
+    output_tokens,
+    price_in=PRICE_IN,
+    price_out=PRICE_OUT,
+):
+    """Return total estimated API cost in USD."""
+```
+
+The input and output prices are expressed in USD per one million tokens.
 
 **Illustrative pricing assumptions:**
 
@@ -172,8 +188,6 @@ All five sample texts fit within the four configured comparison scenarios.
 
 The context checker also validates input types and values, rejecting invalid token counts and context limits.
 
-
-
 #### Required 8K and 128K Context Comparison
 
 The following table shows whether each sample text fits within the two context-window sizes required by the assessment.
@@ -188,18 +202,15 @@ The following table shows whether each sample text fits within the two context-w
 
 **Observation:** All five sample texts fit within both context windows. The synthetic page has the highest token count at 841 tokens, using approximately 10.266% of the 8K context and 0.642% of the 128K context.
 
-
-
-
 **Note:** These are configurable comparison scenarios, not guarantees that every model supports these context sizes. Actual model context limits must be checked against provider documentation.
 
 ### 2.5 Model Recommendations
 
-The project provides recommendations for two business scenarios.
+The project provides example recommendations for two business scenarios.
 
 #### Public Customer-Support Bot
 
-- Recommended model: GPT-6 Luna
+- **Example recommendation:** GPT-6 Luna
 - Deployment: Hosted API
 
 **Reasons:**
@@ -218,7 +229,7 @@ The project provides recommendations for two business scenarios.
 
 #### Private On-Premise Tool
 
-- Recommended model: Meta Llama 4 Scout
+- **Example recommendation:** Meta Llama 4 Scout
 - Deployment: Self-managed infrastructure
 
 **Reasons:**
