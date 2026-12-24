@@ -26,3 +26,19 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.*
+!.env.example
