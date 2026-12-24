@@ -1,9 +1,12 @@
 
 """
-Task 1: Models, Tokens and Cost
+Task 1: Models, Tokens and Cost.
 
-Main execution file.
+Main application entry point.
 """
+
+import json
+from pathlib import Path
 
 from src.model_comparison import display_comparison
 from src.token_counter import analyze_texts
@@ -12,45 +15,59 @@ from src.context_checker import check_context
 from src.recommendations import display_recommendations
 
 
+PROJECT_ROOT = Path(__file__).resolve().parent
+RESULTS_DIR = PROJECT_ROOT / "results"
+
+
 def main():
 
-    print("\n")
-    print("=" * 60)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+    print("\n" + "=" * 60)
     print("TASK 1 - MODELS, TOKENS AND COST")
     print("=" * 60)
 
-    # Task 1: Compare model families
+    # 1. Compare LLM families.
     display_comparison()
 
-    # Task 2: Count tokens
+    # 2. Analyze token usage.
     token_results = analyze_texts()
+
     token_results.to_csv(
-        "results/token_results.csv",
-        index=False
+        RESULTS_DIR / "token_results.csv",
+        index=False,
     )
 
-    # Task 3: Estimate API cost
+    # 3. Estimate API costs.
     cost_results = calculate_monthly_cost()
 
-    # Save cost results
-    import json
-
     with open(
-        "results/cost_results.json",
+        RESULTS_DIR / "cost_results.json",
         "w",
-        encoding="utf-8"
+        encoding="utf-8",
     ) as file:
-        json.dump(cost_results, file, indent=4)
+        json.dump(
+            cost_results,
+            file,
+            indent=4,
+            ensure_ascii=False,
+            allow_nan=False,
+        )
 
-    # Task 4: Check context windows
-    check_context()
+    # 4. Check context-window limits.
+    context_results = check_context()
 
-    # Task 5: Display recommendations
+    context_results.to_csv(
+        RESULTS_DIR / "context_results.csv",
+        index=False,
+    )
+
+    # 5. Display deployment recommendations.
     display_recommendations()
 
-    print("\n")
-    print("=" * 60)
+    print("\n" + "=" * 60)
     print("ALL TASKS COMPLETED SUCCESSFULLY")
+    print(f"Results saved in: {RESULTS_DIR}")
     print("=" * 60)
 
 

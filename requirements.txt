@@ -1,4 +1,4 @@
 
-tiktoken
-pandas
-tabulate
+tiktoken>=0.8.0
+pandas>=2.2.0
+pytest>=8.3.0

@@ -1,27 +1,51 @@
+
+"""
+Recommend models for public and private deployment.
+"""
+
+
 def display_recommendations():
+
+    recommendations = {
+        "PUBLIC CUSTOMER-SUPPORT BOT": {
+            "model": "GPT-6 Luna",
+            "reasons": [
+                "Hosted API removes the need to manage model-serving infrastructure.",
+                "Designed for cost-sensitive, high-volume workloads.",
+                "Supports function calling and API integration.",
+                "Offers published input and output token pricing.",
+                "Can integrate with company knowledge bases and support systems.",
+            ],
+        },
+
+        "PRIVATE ON-PREMISE TOOL": {
+            "model": "Meta Llama 4 Scout",
+            "reasons": [
+                "Downloadable weights enable organization-controlled deployment.",
+                "Allows customization under the applicable model license.",
+                "Supports multimodal text and image understanding.",
+                "Reduces dependence on external model API providers.",
+                "Requires suitable GPU infrastructure and security controls.",
+            ],
+        },
+    }
 
     print("\n========== MODEL RECOMMENDATIONS ==========\n")
 
-    print("1. PUBLIC CUSTOMER SUPPORT BOT")
-    print("--------------------------------")
-    print("Recommended: GPT-6 Luna")
+    for scenario, details in recommendations.items():
 
-    print("""
-    1. Hosted API avoids managing model-serving infrastructure.
-    2. Designed for cost-sensitive, high-volume workloads.
-    3. Supports integration with customer-support applications.
-    4. Offers efficient input and output token pricing.
-    5. Can connect with company knowledge bases and support systems.
-    """)
+        print(scenario)
+        print("-" * len(scenario))
 
-    print("\n2. PRIVATE ON-PREMISE TOOL")
-    print("--------------------------------")
-    print("Recommended: Meta Llama 4 Scout")
+        print(f"Recommended: {details['model']}\n")
 
-    print("""
-    1. Downloadable weights enable controlled deployment.
-    2. Supports customization and adaptation.
-    3. Supports multimodal understanding and tool calling.
-    4. Reduces dependence on external model API providers.
-    5. Requires suitable GPU infrastructure and license review.
-    """)
+        for number, reason in enumerate(
+            details["reasons"], start=1
+        ):
+            print(f"{number}. {reason}")
+
+        print()
+
+
+if __name__ == "__main__":
+    display_recommendations()
