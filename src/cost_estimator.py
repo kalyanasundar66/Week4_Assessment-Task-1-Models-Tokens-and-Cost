@@ -72,12 +72,7 @@ def estimate_cost_breakdown(
     }
 
 
-def estimate_cost(
-    input_tokens,
-    output_tokens,
-    price_in=PRICE_IN,
-    price_out=PRICE_OUT,
-):
+def estimate_cost(input_tokens, output_tokens, price_in, price_out):
     """Return total estimated API cost in USD."""
 
     breakdown = estimate_cost_breakdown(

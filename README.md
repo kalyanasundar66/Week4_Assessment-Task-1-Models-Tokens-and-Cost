@@ -94,12 +94,7 @@ The cost estimator calculates estimated expenses using configurable input and ou
 The `estimate_cost()` function is implemented in `src/cost_estimator.py`.
 
 ```python
-def estimate_cost(
-    input_tokens,
-    output_tokens,
-    price_in=PRICE_IN,
-    price_out=PRICE_OUT,
-):
+def estimate_cost(input_tokens, output_tokens, price_in, price_out):
     """Return total estimated API cost in USD."""
 ```
 
