@@ -37,7 +37,7 @@ The project compares four major LLM families and their representative models.
 
 | LLM Family | Owner | Representative Model | Model ID / Deployment | Weights | Context Window | Strengths | Official Source |
 |---|---|---|---|---|---|---|---|
-| GPT | OpenAI | GPT-6 Luna | `gpt-6-luna` | Closed | 1,050,000 tokens | Cost-sensitive workloads, API integration, tool calling | [OpenAI Models](https://developers.openai.com/api/docs/models) |
+| GPT | OpenAI | GPT-6 Luna | `gpt-6-luna` | Closed | 1,050,000 tokens | Cost-sensitive workloads, API integration, tool calling | [OpenAI Models](https://developers.openai.com/api/docs/models/gpt-6-luna) |
 | Claude | Anthropic | Claude Opus 5.6 | `claude-opus-5-6` | Closed | 1,000,000 tokens | Long-running agentic coding and knowledge work | [Anthropic Models](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
 | Llama | Meta | Llama 4 Scout | Deployment ID depends on runtime | Open-weight | 10M tokens | Multimodal text and image understanding, long-context processing, local deployment | [Meta Llama 4](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4) |
 | Gemini | Google | Gemini 3.8 Flash | `gemini-3.8-flash` | Closed | 1,048,576 tokens | Agentic workflows, coding, interactive video understanding | [Google Gemini](https://docs.cloud.google.com/gemini/platform/models/gemini-3-8-flash) |
@@ -141,7 +141,7 @@ Total cost:
 
 `Input Cost + Output Cost`
 
-**Note:** These prices are illustrative assumptions for demonstrating cost calculations. They are not current official provider prices or a production billing estimate. Actual costs depend on the provider, model, token category, caching, tools and other applicable charges.
+**Pricing clarification:** The input price of $0.10 and output price of $0.50 per 1 million tokens are configurable illustrative assumptions used for this assessment. They are not verified current prices for GPT, Claude, Llama or Gemini. The estimator demonstrates the calculation methodology. Actual billing depends on the selected provider, model, token categories, caching, tools and other applicable charges.
 
 ### 2.4 Context Window Checker
 
@@ -171,6 +171,25 @@ The evaluation uses the following formulas:
 All five sample texts fit within the four configured comparison scenarios.
 
 The context checker also validates input types and values, rejecting invalid token counts and context limits.
+
+
+
+#### Required 8K and 128K Context Comparison
+
+The following table shows whether each sample text fits within the two context-window sizes required by the assessment.
+
+| Text Type | Tokens | 8K Context (8,192) | 128K Context (131,072) |
+|---|---:|---|---|
+| Sentence | 14 | FITS | FITS |
+| Paragraph | 43 | FITS | FITS |
+| Synthetic Page | 841 | FITS | FITS |
+| JSON | 41 | FITS | FITS |
+| Tamil | 72 | FITS | FITS |
+
+**Observation:** All five sample texts fit within both context windows. The synthetic page has the highest token count at 841 tokens, using approximately 10.266% of the 8K context and 0.642% of the 128K context.
+
+
+
 
 **Note:** These are configurable comparison scenarios, not guarantees that every model supports these context sizes. Actual model context limits must be checked against provider documentation.
 

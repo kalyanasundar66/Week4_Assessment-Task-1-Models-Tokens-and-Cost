@@ -11,6 +11,7 @@ import pandas as pd
 
 SPECIFICATIONS_CHECKED = "2026-12-24"
 
+
 MODELS = [
     {
         "Family": "GPT",
@@ -24,44 +25,44 @@ MODELS = [
             "tool calling"
         ),
         "Official Source": (
-            "https://developers.openai.com/api/docs/models"
+            "https://developers.openai.com/api/docs/models/gpt-6-luna"
         ),
         "Verified Date": SPECIFICATIONS_CHECKED,
     },
     {
-    "Family": "Claude",
-    "Owner": "Anthropic",
-    "Representative Model": "Claude Opus 5.6",
-    "Model ID": "claude-opus-5-6",
-    "Weights": "Closed",
-    "Context Window": "1,000,000 tokens",
-    "Strengths": (
-        "Long-running agentic coding and knowledge work"
-    ),
-    "Official Source": (
-        "https://platform.claude.com/docs/en/models/opus-5-6/overview"
-    ),
-    "Verified Date": SPECIFICATIONS_CHECKED,
-},
+        "Family": "Claude",
+        "Owner": "Anthropic",
+        "Representative Model": "Claude Opus 5.6",
+        "Model ID": "claude-opus-5-6",
+        "Weights": "Closed",
+        "Context Window": "1,000,000 tokens",
+        "Strengths": (
+            "Long-running agentic coding and knowledge work"
+        ),
+        "Official Source": (
+            "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+        ),
+        "Verified Date": SPECIFICATIONS_CHECKED,
+    },
     {
-    "Family": "Llama",
-    "Owner": "Meta",
-    "Representative Model": "Llama 4 Scout",
-    "Model ID": (
-        "Llama 4 Scout "
-        "(deployment ID depends on runtime)"
-    ),
-    "Weights": "Open-weight",
-    "Context Window": "10M tokens",
-    "Strengths": (
-        "Multimodal text and image understanding, "
-        "long-context processing, local deployment"
-    ),
-    "Official Source": (
-        "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4"
-    ),
-    "Verified Date": SPECIFICATIONS_CHECKED,
-},
+        "Family": "Llama",
+        "Owner": "Meta",
+        "Representative Model": "Llama 4 Scout",
+        "Model ID": (
+            "Llama 4 Scout "
+            "(deployment ID depends on runtime)"
+        ),
+        "Weights": "Open-weight",
+        "Context Window": "10M tokens",
+        "Strengths": (
+            "Multimodal text and image understanding, "
+            "long-context processing, local deployment"
+        ),
+        "Official Source": (
+            "https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4"
+        ),
+        "Verified Date": SPECIFICATIONS_CHECKED,
+    },
     {
         "Family": "Gemini",
         "Owner": "Google",
