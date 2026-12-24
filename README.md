@@ -1,49 +1,28 @@
-# Task 1 – Models, Tokens and Cost
+# Models, Tokens and Cost – LLM Evaluation
 
-## 1. Project Overview
+## Project Overview
 
-This project explores the capabilities, limitations, tokenization behaviour, context windows, and API costs of Large Language Models (LLMs).
+This project compares major Large Language Model (LLM) families, measures token usage across different types of text, estimates API usage costs, and checks whether sample texts fit within different context-window limits.
 
-The objective is to understand how different LLM families work, how text is converted into tokens, how context windows affect input capacity, and how token pricing impacts the cost of building AI-powered applications.
+The project uses Python, Pandas, and OpenAI's `tiktoken` library to perform token analysis and cost calculations. It also includes automated unit tests using `pytest`.
 
-The project compares GPT, Claude, Llama, and Gemini model families and implements Python programs for token counting, cost estimation, context-window checking, and model recommendations.
+The objective is to understand how different LLM families compare and how token consumption affects application cost and deployment decisions.
 
-## 2. Objectives
+## Objectives
 
-The project covers the following objectives:
+- Compare GPT, Claude, Llama, and Gemini model families.
+- Identify model owners, weight availability, context windows, and strengths.
+- Count tokens for five different text samples using `tiktoken`.
+- Calculate words-per-token ratios.
+- Estimate daily and monthly API costs.
+- Check whether text fits within 8K and 128K context windows.
+- Recommend models for public customer support and private on-premise applications.
+- Validate the implementation using automated tests and code coverage.
 
-1. Compare GPT, Claude, Llama, and Gemini model families.
-2. Identify their owners, weight availability, context windows, and strengths.
-3. Count tokens for five different text formats using `tiktoken`.
-4. Calculate the words-per-token ratio.
-5. Implement an API cost estimation function.
-6. Estimate monthly API costs for 1,000 customer conversations per day.
-7. Check whether sample texts fit into 8K and 128K context windows.
-8. Recommend models for public customer support and private on-premise deployment.
-
-## 3. Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Python 3.11 | Main programming language |
-| tiktoken | Tokenization and token counting |
-| Pandas | Data analysis and tabular results |
-| JSON | Store cost calculation results |
-| Git | Version control |
-| GitHub | Source code management |
-
-## 4. Project Structure
+## Project Structure
 
 ```text
 Models-Tokens-and-Cost/
-│
-├── data/
-│
-├── docs/
-│
-├── results/
-│   ├── token_results.csv
-│   └── cost_results.json
 │
 ├── src/
 │   ├── __init__.py
@@ -53,238 +32,188 @@ Models-Tokens-and-Cost/
 │   ├── context_checker.py
 │   └── recommendations.py
 │
-├── main.py
-├── README.md
-├── requirements.txt
-├── .gitignore
+├── tests/
+│   ├── __init__.py
+│   ├── test_context_checker.py
+│   ├── test_cost_estimator.py
+│   └── test_token_counter.py
+│
+├── results/
+│   ├── token_results.csv
+│   └── cost_results.json
+│
 ├── .env.example
-└── .venv/
+├── .gitignore
+├── main.py
+├── requirements.txt
+└── README.md
 ```
 
-### Module Description
+`context_results.csv` is also generated in the results directory when the main program runs.
 
-| File | Responsibility |
+## Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| `model_comparison.py` | Compares four LLM families |
-| `token_counter.py` | Counts tokens for five text types |
-| `cost_estimator.py` | Calculates API costs |
-| `context_checker.py` | Checks 8K and 128K context limits |
-| `recommendations.py` | Provides model recommendations |
-| `main.py` | Executes all project modules |
+| Python | Main programming language |
+| Pandas | Data processing and comparison tables |
+| tiktoken | Token counting |
+| Pytest | Automated testing |
+| Pytest-cov | Test coverage measurement |
+| JSON | Cost result storage |
+| CSV | Token and context result storage |
+| Git and GitHub | Version control and project submission |
 
-## 5. LLM Family Comparison
+## 1. LLM Family Comparison
 
-The following comparison uses representative models from each family. Context windows and capabilities are model-specific and should not be assumed to apply to every model in the family.
+The project compares four major LLM families.
 
-| Model Family | Owner | Representative Model | Weight Availability | Context Window | Main Strengths |
-|---|---|---|---|---|---|
-| GPT | OpenAI | GPT-5 | Closed | 400K tokens | Reasoning, coding, tool use, structured outputs |
-| Claude | Anthropic | Claude Opus 5.5 | Closed | 1M tokens | Long-context analysis, coding, knowledge work |
-| Llama | Meta | Llama 4 Scout | Open-weight | 10M tokens | Local deployment, customization, multimodal AI |
-| Gemini | Google | Gemini 3.8 Flash | Closed | 1,048,576 tokens | Multimodal processing, long context, agentic workflows |
+| Model Family | Owner | Weights | Strengths |
+|---|---|---|---|
+| GPT | OpenAI | Closed | API integration, tool calling, cost-sensitive applications |
+| Claude | Anthropic | Closed | Long-context analysis, coding, reasoning |
+| Llama | Meta | Open-weight | Local deployment, customization, multimodal capabilities |
+| Gemini | Google | Closed | Multimodal processing, coding, agentic workflows |
 
-### Model Comparison Observations
+### Representative models configured in the project
 
-- GPT models are proprietary models developed by OpenAI.
-- Claude models are proprietary models developed by Anthropic.
-- Llama models provide downloadable weights under Meta's applicable license.
-- Gemini models are proprietary models developed by Google.
-- Context-window capacity varies between individual models and versions.
+| Family | Representative model | Context window recorded in code |
+|---|---|---:|
+| GPT | GPT-6 Luna | 1,050,000 tokens |
+| Claude | Claude Opus 5.5 | 1,000,000 tokens |
+| Llama | Llama 4 Scout | 10M advertised; 256K trained |
+| Gemini | Gemini 3.8 Flash | 1,048,576 tokens |
 
-**Important:** Open-weight does not necessarily mean unrestricted open-source software. Llama usage is subject to its applicable license.
+**Important:** These are the values currently recorded in the project source code, not independently verified guarantees. Model names, model IDs, context limits, and availability can change. Verify each entry against current provider documentation before using it for a production decision.
 
-### Official Sources
+### Official documentation links
 
-1. OpenAI GPT-5: https://developers.openai.com/api/docs/models/gpt-5
-2. Anthropic Claude: https://platform.claude.com/docs/en/models/overview
-3. Meta Llama 4: https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4
-4. Google Gemini 3.8 Flash: https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash
+- OpenAI: https://developers.openai.com/api/docs/models/
+- Anthropic: https://platform.claude.com/docs/en/models/overview
+- Meta Llama: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+- Google Gemini: https://ai.google.dev/gemini-api/docs/models
 
-Documentation and model availability should be rechecked before production deployment.
+## 2. Token Counting
 
-## 6. Token Counting Experiment
+The `token_counter.py` module uses the `cl100k_base` tokenizer from the `tiktoken` library.
 
-### What is a token?
-
-A token is a unit of text processed by a language model.
-
-A token can represent:
-- A complete word.
-- Part of a word.
-- Punctuation.
-- A number.
-- A character or part of a multilingual text.
-
-The number of tokens depends on the tokenizer and the language.
-
-### Tokenization Method
-
-The project uses the `tiktoken` library with the `cl100k_base` encoding.
-
-```python
-import tiktoken
-
-encoding = tiktoken.get_encoding("cl100k_base")
-
-tokens = encoding.encode(text)
-
-token_count = len(tokens)
-```
-
-The experiment measures five types of text:
+Five sample text types are analyzed:
 
 1. Sentence
 2. Paragraph
-3. Page-like text
+3. Synthetic Page
 4. JSON
-5. Tamil sentence
+5. Tamil text
 
-### Actual Token Count Results
+For each sample, the program calculates:
 
-The following table contains the actual results generated by `src/token_counter.py`.
+- Word count
+- Token count
+- Words-per-token ratio
 
-| Text Type | Word Count | Token Count | Words Per Token |
-|---|---:|---:|---:|
-| Sentence | 12 | 14 | 0.857 |
-| Paragraph | 37 | 43 | 0.860 |
-| Page-like Text | 740 | 841 | 0.880 |
-| JSON | 14 | 41 | 0.341 |
-| Tamil | 6 | 72 | 0.083 |
+### Formula
 
-### Calculation
-
-Words per token is calculated using:
-
-```python
-words_per_token = words / tokens
+```text
+Words per Token = Number of Words / Number of Tokens
 ```
 
-Example:
+The project uses whitespace-separated word counting. This is an approximation, especially for multilingual text and structured JSON.
 
-Sentence:
+**Tokenizer limitation:** `cl100k_base` is a GPT-oriented tokenizer. Other model families may tokenize the same text differently. Therefore, these counts should not be treated as exact token usage for Claude, Llama, or Gemini.
 
-- Words = 12
-- Tokens = 14
+### Results
 
-Words per token:
+The actual results are generated dynamically and saved to:
 
-12 / 14 = 0.857
-
-### Observations
-
-1. The English sentence required 14 tokens for 12 words.
-2. The paragraph required 43 tokens for 37 words.
-3. The page-like sample required 841 tokens for 740 words.
-4. JSON required more tokens relative to its word count because of keys, punctuation, and structured syntax.
-5. The Tamil sentence required 72 tokens for 6 whitespace-separated words using this tokenizer.
-
-**Important observation:** Tamil produced a higher token count than the English examples. This demonstrates that tokenization efficiency varies by language and tokenizer.
-
-The words-per-token ratio is not a universal measurement of language efficiency.
-
-### Tokenizer Limitation
-
-`tiktoken` with `cl100k_base` is a GPT-oriented tokenizer.
-
-Claude, Llama, and Gemini use different tokenization systems. Therefore, these results should not be interpreted as exact token counts for every LLM provider.
-
-## 7. API Cost Estimation
-
-### Cost Estimation Function
-
-The project implements:
-
-```python
-estimate_cost(
-    input_tokens,
-    output_tokens,
-    price_in,
-    price_out
-)
+```text
+results/token_results.csv
 ```
 
-The input and output prices are expressed in USD per one million tokens.
+The CSV contains:
 
-### Cost Formula
+| Column | Description |
+|---|---|
+| Text Type | Sample category |
+| Words | Whitespace-separated word count |
+| Tokens | Token count |
+| Words Per Token | Calculated ratio |
 
-Input cost:
+## 3. API Cost Estimation
 
-Input Tokens / 1,000,000 × Input Price
+The `cost_estimator.py` module calculates estimated LLM API costs using input and output token consumption.
 
-Output cost:
+### Cost formula
 
-Output Tokens / 1,000,000 × Output Price
+```text
+Input Cost = (Input Tokens / 1,000,000) × Input Price
 
-Total cost:
+Output Cost = (Output Tokens / 1,000,000) × Output Price
 
-Input Cost + Output Cost
+Total Cost = Input Cost + Output Cost
+```
 
-### Business Scenario
-
-A company wants to estimate the monthly cost of operating a customer-support chatbot.
-
-Assumptions:
+### Assumptions used in this project
 
 | Parameter | Value |
 |---|---:|
-| Customer chats per day | 1,000 |
+| Chats per day | 1,000 |
 | Input tokens per chat | 1,500 |
 | Output tokens per chat | 400 |
+| Input price per 1M tokens | $0.10 |
+| Output price per 1M tokens | $0.50 |
 | Days per month | 30 |
-| Input price per million tokens | $0.25 |
-| Output price per million tokens | $2.00 |
 
-The prices are the GPT-5 mini standard API pricing assumptions used in this experiment. The model's official documentation now marks GPT-5 mini as shut down, so these prices are retained for reproducibility and should not be treated as a current production quotation.
+The prices above are illustrative project inputs, not verified current provider pricing.
 
-### Daily Token Calculation
+### Daily calculation
 
-Daily input tokens:
+```text
+Daily Input Tokens
+= 1,000 × 1,500
+= 1,500,000
 
-1,000 × 1,500 = 1,500,000
+Daily Output Tokens
+= 1,000 × 400
+= 400,000
 
-Daily output tokens:
+Input Cost
+= (1,500,000 / 1,000,000) × $0.10
+= $0.15
 
-1,000 × 400 = 400,000
+Output Cost
+= (400,000 / 1,000,000) × $0.50
+= $0.20
 
-### Monthly Token Calculation
+Total Daily Cost
+= $0.15 + $0.20
+= $0.35
+```
 
-Monthly input tokens:
+### Monthly calculation
 
-1,500,000 × 30 = 45,000,000
+```text
+Monthly Input Tokens
+= 1,500,000 × 30
+= 45,000,000
 
-Monthly output tokens:
+Monthly Output Tokens
+= 400,000 × 30
+= 12,000,000
 
-400,000 × 30 = 12,000,000
+Monthly Input Cost
+= (45,000,000 / 1,000,000) × $0.10
+= $4.50
 
-### Daily Cost Calculation
+Monthly Output Cost
+= (12,000,000 / 1,000,000) × $0.50
+= $6.00
 
-Input cost:
+Total Monthly Cost
+= $4.50 + $6.00
+= $10.50
+```
 
-1,500,000 / 1,000,000 × 0.25 = $0.375
-
-Output cost:
-
-400,000 / 1,000,000 × 2.00 = $0.80
-
-Total daily cost:
-
-$0.375 + $0.80 = $1.175
-
-### Monthly Cost Calculation
-
-Input cost:
-
-45,000,000 / 1,000,000 × 0.25 = $11.25
-
-Output cost:
-
-12,000,000 / 1,000,000 × 2.00 = $24.00
-
-Total monthly cost:
-
-$11.25 + $24.00 = **$35.25**
-
-### Final Cost Results
+### Estimated cost summary
 
 | Metric | Result |
 |---|---:|
@@ -292,249 +221,215 @@ $11.25 + $24.00 = **$35.25**
 | Daily output tokens | 400,000 |
 | Monthly input tokens | 45,000,000 |
 | Monthly output tokens | 12,000,000 |
-| Daily input cost | $0.375 |
-| Daily output cost | $0.800 |
-| Daily total cost | $1.175 |
-| Monthly total cost | **$35.25** |
+| Daily estimated cost | $0.35 |
+| Monthly estimated cost | $10.50 |
 
-The results are automatically saved to:
+The results are saved in:
 
-`results/cost_results.json`
+```text
+results/cost_results.json
+```
 
-### Cost Estimation Limitations
+The estimator also validates token counts, token types, prices, and the number of calculation days.
 
-- API prices can change.
-- Different models have different input and output rates.
-- Cached input may have separate pricing.
-- Tool usage and additional services may incur charges.
-- The estimate excludes retries, taxes, and infrastructure costs.
+## 4. Context Window Checking
 
-## 8. Context Window Experiment
+The `context_checker.py` module checks whether each sample text fits within two context-window limits.
 
-### What is a context window?
-
-A context window is the maximum number of tokens a model can process within a request.
-
-It may include:
-- System instructions.
-- User prompts.
-- Conversation history.
-- Retrieved documents.
-- Model output.
-
-### Context Window Limits
-
-The project evaluates two context-window sizes:
-
-| Context Type | Token Limit |
+| Context window | Token limit |
 |---|---:|
 | 8K | 8,192 |
 | 128K | 131,072 |
 
-### Actual Context Check Results
+The program calculates the token count for each sample and returns one of two statuses:
 
-| Text Type | Tokens | 8K Context | 128K Context |
-|---|---:|---|---|
-| Sentence | 14 | FITS | FITS |
-| Paragraph | 43 | FITS | FITS |
-| Page-like Text | 841 | FITS | FITS |
-| JSON | 41 | FITS | FITS |
-| Tamil | 72 | FITS | FITS |
+- `FITS` – The text is within the context limit.
+- `EXCEEDS` – The text is larger than the context limit.
 
-### Observations
+The current five sample texts fit within both configured context windows.
 
-1. All five sample texts fit within an 8K context window.
-2. All five sample texts fit within a 128K context window.
-3. The page-like sample uses the most tokens, with 841 tokens.
-4. The current dataset does not demonstrate a context-window overflow.
-5. Larger documents and conversation histories may exceed smaller context windows.
+The results are saved to:
 
-The context checker compares the token count of each sample individually. It does not include additional system prompts or generated output in its current calculation.
+```text
+results/context_results.csv
+```
 
-## 9. Model Recommendations
+## 5. Model Recommendations
 
 ### A. Public Customer-Support Bot
 
-**Recommended model: GPT-6 Luna**
+**Recommended approach: Hosted GPT API**
 
-1. It is an OpenAI hosted model designed for cost-sensitive, high-volume workloads.
-2. It avoids the need for the company to manage model-serving infrastructure.
-3. It supports API integration for customer-service applications.
-4. Its current published pricing is designed for efficient large-scale usage.
-5. It can be connected to company knowledge bases and support workflows.
+1. A hosted API avoids the need to manage model-serving infrastructure.
+2. It can support high-volume customer interactions.
+3. Function calling can integrate with business applications.
+4. Token-based pricing makes usage estimation possible.
+5. It can connect with company knowledge bases and customer-support systems.
+
+The exact model and pricing should be selected after checking current provider documentation and testing response quality.
 
 ### B. Private On-Premise Tool
 
-**Recommended model: Meta Llama 4 Scout**
+**Recommended approach: Meta Llama 4 Scout**
 
-1. Its downloadable weights enable deployment on organization-controlled infrastructure.
-2. It provides flexibility for customization and adaptation.
-3. It supports multimodal understanding and tool-calling capabilities.
+1. Downloadable weights enable organization-controlled deployment.
+2. It allows customization under the applicable model license.
+3. It supports multimodal text and image understanding.
 4. It reduces dependence on external model API providers.
-5. It requires substantial hardware planning, security controls, and license review.
+5. It requires suitable GPU infrastructure and security controls.
 
-**Deployment consideration:** GPT-6 Luna is the updated public-support recommendation. The initial Python demonstration printed GPT-5 mini, which was the model used for the historical cost example. The current recommendation should be updated in `src/recommendations.py` before claiming that the implementation and documentation are fully synchronized.
+On-premise deployment should be evaluated against available hardware, model requirements, licensing, privacy, and operational costs.
 
-Llama 4 Scout is not suitable for an ordinary low-memory laptop without appropriate model-serving infrastructure.
-
-## 10. How to Install and Run
+## 6. Installation and Setup
 
 ### Prerequisites
 
-- Python 3.11 or later.
-- VS Code or another Python IDE.
-- Git.
-- Internet connection for installing dependencies.
+- Python 3.10 or newer
+- Git
+- Visual Studio Code or another Python IDE
+- Internet connection for installing dependencies
 
-### Step 1: Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### Step 2: Navigate to the Project
+### Step 1: Clone the repository
 
 ```bash
-cd Models-Tokens-and-Cost
+git clone https://github.com/kalyanasundar66/Week4_Assessment-Task-1-Models-Tokens-and-Cost.git
 ```
 
-### Step 3: Create a Virtual Environment
+### Step 2: Open the project directory
+
+```bash
+cd Week4_Assessment-Task-1-Models-Tokens-and-Cost
+```
+
+### Step 3: Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-### Step 4: Activate the Environment
+### Step 4: Activate the virtual environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
-.venv\Scripts\Activate
+.venv\Scripts\Activate.ps1
 ```
 
-### Step 5: Install Dependencies
+### Step 5: Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-### Step 6: Run the Complete Project
+### Step 6: Run the project
 
 ```bash
 python main.py
 ```
 
-## 11. Individual Module Execution
+The program performs model comparison, token analysis, cost estimation, context checking, and model recommendations.
 
-Model comparison:
+Generated CSV and JSON files are stored in the `results/` directory.
 
-```bash
-python -m src.model_comparison
-```
+## 7. Running Automated Tests
 
-Token counting:
+The project includes automated tests for token counting, cost estimation, and context-window checking.
 
-```bash
-python -m src.token_counter
-```
-
-Cost estimation:
+### Run all tests
 
 ```bash
-python -m src.cost_estimator
+python -m pytest -v
 ```
 
-Context-window checking:
+### Run tests with coverage
 
 ```bash
-python -m src.context_checker
+python -m pytest --cov=src --cov-report=term-missing
 ```
 
-Model recommendations:
+### Test results
 
-```bash
-python -m src.recommendations
+**Latest recorded test execution:**
+
+```text
+collected 14 items
+
+14 passed in 2.40s
 ```
 
-## 12. Generated Outputs
+### Test coverage
 
-The project generates the following output files:
+| Module | Coverage |
+|---|---:|
+| context_checker.py | 94% |
+| cost_estimator.py | 96% |
+| model_comparison.py | 0% |
+| recommendations.py | 0% |
+| token_counter.py | 92% |
+| **Total** | **76%** |
 
-### token_results.csv
+The model comparison and recommendation modules are not currently covered by automated tests. Adding tests for these modules would improve overall coverage.
 
-Contains:
-- Text Type
-- Words
-- Tokens
-- Words Per Token
+## 8. Error Handling and Validation
 
-### cost_results.json
+The cost estimator includes validation for:
 
-Contains:
-- Daily input tokens
-- Daily output tokens
-- Monthly input tokens
-- Monthly output tokens
-- Daily estimated cost
-- Monthly estimated cost
+- Negative token counts
+- Invalid token-count data types
+- Negative prices
+- Non-finite prices
+- Invalid calculation-day values
+- Zero calculation days
 
-Both outputs are saved inside the `results/` directory.
+The token counter checks that input text is a string.
 
-## 13. Testing and Verification
+These checks help prevent invalid inputs from producing misleading results.
 
-The following modules were executed successfully:
+## 9. Limitations
 
-| Module | Execution Result |
-|---|---|
-| `model_comparison.py` | Passed |
-| `token_counter.py` | Passed |
-| `cost_estimator.py` | Passed |
-| `context_checker.py` | Passed |
-| `recommendations.py` | Passed |
-| `main.py` | Passed |
+1. Token counts use `cl100k_base`, which may differ from other model tokenizers.
+2. Words-per-token is an approximate metric, not a universal language measurement.
+3. The synthetic page is created by repeating a sample passage 20 times; it is not a real document page.
+4. API cost estimates depend on the configured input and output prices.
+5. Actual provider costs may vary based on model, region, cached tokens, batch processing, and other billing rules.
+6. Context-window values are model-specific and may change.
+7. Model comparison results do not represent a benchmark of actual response quality.
+8. The current project does not make live API calls or measure real-world model performance.
+9. On-premise deployment requires suitable hardware and infrastructure.
 
-### Verified Results
+## 10. Fairness and Responsible AI Note
 
-- Four LLM families displayed.
-- Five text samples tokenized.
-- Words-per-token ratios calculated.
-- Daily cost calculated as $1.175.
-- Monthly cost calculated as $35.25.
-- All five sample texts fit into both tested context windows.
-- Token results exported to CSV.
-- Cost results exported to JSON.
+LLM selection should consider more than cost and context-window size.
 
-## 14. Limitations and Future Improvements
+- Model outputs can contain incorrect or biased information.
+- Different languages may receive different levels of model performance.
+- Sensitive personal or business information should be protected.
+- Human review should be used for high-impact decisions.
+- Models should be evaluated using representative datasets.
+- Deployment decisions should consider privacy, security, accessibility, and licensing.
 
-### Current Limitations
+The recommendations in this project are intended as technical starting points, not guarantees of model suitability.
 
-1. Only one GPT-oriented tokenizer was used for token counting.
-2. The five sample texts are relatively small.
-3. No context overflow was demonstrated.
-4. Model pricing and availability can change.
-5. The cost calculation does not include retries, caching, tools, or infrastructure expenses.
-6. The model comparison uses representative models rather than every model in each family.
-7. The recommendation module requires synchronization with current model availability.
+## 11. Future Improvements
 
-### Future Improvements
+- Add automated tests for model comparison and recommendations.
+- Add support for model-specific tokenizers.
+- Verify and update model names, context windows, and official documentation links.
+- Add configurable API prices instead of fixed assumptions.
+- Compare actual model response quality and latency.
+- Add charts for token consumption and cost analysis.
+- Add support for additional languages and larger document samples.
+- Add automated GitHub Actions testing.
 
-- Compare token counts using provider-specific tokenization tools.
-- Generate larger documents to test context overflow.
-- Add model-specific cost comparisons.
-- Build a simple Streamlit dashboard for visualizing results.
-- Add automated tests for cost calculations and context checking.
-- Track model pricing and availability changes.
+## 12. Author and Repository
 
-## 15. Conclusion
+**GitHub:** [kalyanasundar66](https://github.com/kalyanasundar66)
 
-This project demonstrates the fundamental concepts behind foundation models, tokenization, context windows, and token pricing.
+**Repository:** [Week 4 Assessment – Task 1: Models, Tokens and Cost](https://github.com/kalyanasundar66/Week4_Assessment-Task-1-Models-Tokens-and-Cost)
 
-The experiment shows that token usage varies depending on text structure and language. JSON and Tamil produced noticeably different token counts compared with the English examples.
+**Primary technologies:** Python, Pandas, tiktoken, Pytest
 
-The cost experiment demonstrates how input and output token pricing can be used to estimate the operating expenses of an LLM-powered customer-support system.
+---
 
-The context-window experiment confirms that all five tested samples fit within both 8K and 128K context limits.
-
-Finally, the model comparison demonstrates that selecting an LLM requires considering deployment requirements, model capabilities, cost, hardware, context capacity, and data privacy.
-
-**The key lesson is that the best LLM for a business application is not necessarily the largest model, but the model that satisfies its requirements at an acceptable cost and operational complexity.**
+**Project Status:** Implementation completed, 14 automated tests passed, and changes pushed to the `main` branch.
