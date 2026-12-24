@@ -1,12 +1,17 @@
 # Models, Tokens and Cost – LLM Evaluation
 
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![Tests](https://img.shields.io/badge/Tests-28%20Passed-success)
+![Statement%20Coverage](https://img.shields.io/badge/Statement%20Coverage-100%25-success)
+![Branch%20Coverage](https://img.shields.io/badge/Branch%20Coverage-100%25-success)
+
 ## 1. Project Overview
 
-This project compares major Large Language Model (LLM) families, analyzes token consumption for different text types, estimates API usage costs, and checks whether text samples fit within different context-window limits.
+This project compares major Large Language Model (LLM) families, analyzes token consumption for different types of text, estimates API usage costs, and checks whether text samples fit within different context-window limits.
 
-The project is developed using Python and includes automated testing with Pytest to validate the implementation.
+The project is developed using Python and includes automated testing with Pytest to validate token counting, cost estimation, context checking, model comparison, and recommendation functionality.
 
-The main objective is to understand how different LLM families compare and how token usage affects application costs and deployment decisions.
+The objective is to understand how different LLM families compare and how token usage affects application costs and deployment decisions.
 
 ## 2. Project Objectives
 
@@ -18,18 +23,19 @@ The main objective is to understand how different LLM families compare and how t
 - Check text compatibility with 8K and 128K context windows.
 - Recommend models for public customer-support and private on-premise applications.
 - Implement input validation and error handling.
-- Write automated unit tests using Pytest.
-- Measure and improve code coverage.
+- Develop automated unit tests using Pytest.
+- Measure statement and branch coverage.
+- Generate CSV and JSON result files.
 
 ## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python 3.14 | Main programming language used for development |
+| Python 3.14 | Main programming language |
 | Pandas | Data processing and comparison tables |
 | tiktoken | Token counting |
 | Pytest | Automated unit testing |
-| pytest-cov | Test coverage measurement |
+| pytest-cov | Code coverage measurement |
 | JSON | Cost result storage |
 | CSV | Token and context result storage |
 | Git | Version control |
@@ -80,7 +86,7 @@ The project compares four major LLM families.
 | Llama | Meta | Open-weight | Local deployment, customization, multimodal AI |
 | Gemini | Google | Closed | Multimodal processing, coding, agentic workflows |
 
-### Representative Models Configured
+### Representative Models Configured in the Project
 
 | Family | Representative Model | Context Window Recorded |
 |---|---|---:|
@@ -89,9 +95,9 @@ The project compares four major LLM families.
 | Llama | Llama 4 Scout | 10M advertised; 256K trained |
 | Gemini | Gemini 3.8 Flash | 1,048,576 tokens |
 
-**Important:** These are the values configured in the project source code. Model names, IDs, context limits, and availability must be checked against current official documentation before being treated as verified specifications. In particular, the GPT-6 Luna model ID and its associated public documentation and pricing have not been independently verified.
+**Model specification note:** These are the values currently configured in the project source code. Model names, model IDs, context windows, and availability should be verified against current official documentation before being used as production specifications. In particular, the GPT-6 Luna model ID and associated documentation URL have not been independently verified as public model specifications.
 
-### Official documentation references
+### Official Documentation References
 
 - [OpenAI Models](https://developers.openai.com/api/docs/models/)
 - [Anthropic Models](https://platform.claude.com/docs/en/models/overview)
@@ -110,7 +116,7 @@ Five sample text types are analyzed:
 4. JSON
 5. Tamil
 
-For each sample, the program calculates:
+For every sample, the program calculates:
 
 - Word count
 - Token count
@@ -122,7 +128,7 @@ For each sample, the program calculates:
 Words Per Token = Number of Words / Number of Tokens
 ```
 
-Word count is calculated using whitespace-separated units. This is an approximation, particularly for multilingual text and structured JSON.
+The word count uses whitespace-separated units. This is an approximation, particularly for multilingual text and structured JSON.
 
 ### Actual Token Counting Results
 
@@ -142,11 +148,13 @@ Word count is calculated using whitespace-separated units. This is an approximat
 - The Tamil sample has a lower words-per-token ratio with the selected tokenizer.
 - Tokenization varies across languages and model families.
 
-**Tokenizer limitation:** `cl100k_base` is a GPT-oriented tokenizer. The counts are not guaranteed to match Claude, Llama, or Gemini tokenization.
+**Tokenizer limitation:** `cl100k_base` is a GPT-oriented tokenizer. These counts are not guaranteed to match Claude, Llama, or Gemini tokenization.
 
-Results are saved to:
+### Generated Output
 
-`results/token_results.csv`
+```text
+results/token_results.csv
+```
 
 ## 7. API Cost Estimation
 
@@ -175,9 +183,9 @@ Total Cost = Input Cost + Output Cost
 | Output price per 1M tokens | $0.50 |
 | Days per month | 30 |
 
-The prices are illustrative values configured in the project. They are not verified current provider pricing.
+The input and output prices are illustrative project assumptions. They are not independently verified current provider pricing.
 
-### Daily Calculation
+### Daily Cost Calculation
 
 ```text
 Daily Input Tokens
@@ -201,7 +209,7 @@ Total Daily Cost
 = $0.35
 ```
 
-### Monthly Calculation
+### Monthly Cost Calculation
 
 ```text
 Monthly Input Tokens
@@ -236,11 +244,13 @@ Total Monthly Cost
 | Daily estimated cost | $0.35 |
 | Monthly estimated cost | $10.50 |
 
-The cost estimator validates token counts, input types, prices, and calculation days.
+The cost estimator also validates token counts, data types, prices, and calculation days.
 
-Results are saved to:
+### Generated Output
 
-`results/cost_results.json`
+```text
+results/cost_results.json
+```
 
 ## 8. Context Window Checking
 
@@ -253,8 +263,8 @@ The `context_checker.py` module checks whether each sample text fits within two 
 
 The program returns:
 
-- `FITS` – The text is within the configured context limit.
-- `EXCEEDS` – The text exceeds the configured context limit.
+- `FITS` – Text is within the configured context limit.
+- `EXCEEDS` – Text exceeds the configured context limit.
 
 ### Actual Context Checking Results
 
@@ -268,9 +278,11 @@ The program returns:
 
 **Observation:** All five sample texts fit within both configured context windows.
 
-Results are saved to:
+### Generated Output
 
-`results/context_results.csv`
+```text
+results/context_results.csv
+```
 
 ## 9. Model Recommendations
 
@@ -307,46 +319,46 @@ On-premise deployment should be evaluated based on hardware, licensing, privacy,
 - Visual Studio Code or another Python IDE
 - Internet connection for installing dependencies
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/kalyanasundar66/Week4_Assessment-Task-1-Models-Tokens-and-Cost.git
 ```
 
-### Step 2: Navigate to the project directory
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd Week4_Assessment-Task-1-Models-Tokens-and-Cost
 ```
 
-### Step 3: Create a virtual environment
+### Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### Step 4: Activate the virtual environment
+### Step 4: Activate the Virtual Environment
 
-Windows PowerShell:
+For Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### Step 5: Install dependencies
+### Step 5: Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### Step 6: Run the application
+### Step 6: Run the Application
 
 ```bash
 python main.py
 ```
 
-The application executes all five main project sections:
+The application executes:
 
 1. LLM family comparison.
 2. Token counting.
@@ -358,119 +370,138 @@ Generated results are stored in the `results/` directory.
 
 ## 11. Automated Testing
 
-The project uses Pytest to validate the main functions and standalone execution paths.
+The project uses Pytest to validate the main functions, input validation, model comparison, recommendations, and standalone module execution.
 
-### Run all tests
+### Run All Tests
 
 ```bash
 python -m pytest -v
 ```
 
-### Run tests with coverage
+### Run Tests with Statement Coverage
 
 ```bash
 python -m pytest --cov=src --cov-report=term-missing
 ```
 
-### Test Coverage Results
+### Run Tests with Statement and Branch Coverage
 
-**Latest verified execution:**
+```bash
+python -m pytest --cov=src --cov-branch --cov-report=term-missing
+```
+
+### Latest Verified Test Results
 
 ```text
 collected 28 items
 
-28 passed in 1.98s
+28 passed in 2.14s
 ```
 
-### Coverage Report
+### Final Statement and Branch Coverage
 
-| Module | Statements | Missed | Coverage |
-|---|---:|---:|---:|
-| `__init__.py` | 0 | 0 | 100% |
-| `context_checker.py` | 17 | 0 | 100% |
-| `cost_estimator.py` | 50 | 0 | 100% |
-| `model_comparison.py` | 11 | 0 | 100% |
-| `recommendations.py` | 12 | 0 | 100% |
-| `token_counter.py` | 26 | 0 | 100% |
-| **TOTAL** | **116** | **0** | **100%** |
+| Module | Statements | Missed | Branches | Partial Branches | Coverage |
+|---|---:|---:|---:|---:|---:|
+| context_checker.py | 17 | 0 | 6 | 0 | 100% |
+| cost_estimator.py | 50 | 0 | 12 | 0 | 100% |
+| model_comparison.py | 11 | 0 | 2 | 0 | 100% |
+| recommendations.py | 12 | 0 | 6 | 0 | 100% |
+| token_counter.py | 26 | 0 | 8 | 0 | 100% |
+| **TOTAL** | **116** | **0** | **34** | **0** | **100%** |
 
 ### Testing Highlights
 
-The automated tests cover:
+The 28 automated tests cover:
 
-- Token counting and word counting.
+- Positive token counting.
 - Empty text handling.
+- Word counting.
 - Invalid text input.
 - Five sample text types.
+- Token analysis output.
 - Cost calculation.
 - Monthly usage calculation.
 - Negative token validation.
-- Invalid token types.
-- Negative and invalid prices.
+- Invalid token data types.
+- Negative price validation.
+- Invalid price types.
 - Infinite and NaN price validation.
 - Zero calculation-day validation.
+- Context-window checking.
 - Model comparison data.
-- Model family presence.
+- Model family verification.
 - Recommendation output.
 - Standalone execution of all five source modules.
 
-The `test_entry_points.py` module verifies that each source module executes successfully as a standalone script.
+### Coverage Interpretation
 
-**Coverage note:** The reported 100% is statement coverage for the `src` package. It does not mean every possible input, branch, or real-world scenario has been tested.
+The final coverage report confirms:
+
+- 116 out of 116 measured executable statements covered.
+- 34 out of 34 measured branches covered.
+- Zero missed statements.
+- Zero partially covered branches.
+- All 28 automated tests passed.
+
+**Note:** 100% statement and branch coverage means all measured statements and branches executed during testing. It does not guarantee that every possible input or real-world scenario is error-free.
 
 ## 12. Error Handling and Validation
 
-The cost estimator validates:
+The project includes input validation to prevent invalid data from producing misleading results.
+
+### Cost Estimator Validation
 
 - Token counts must be non-negative integers.
 - Boolean values are not accepted as token counts.
 - Prices must be numeric.
-- Prices cannot be negative.
-- Prices must be finite numbers.
+- Negative prices are rejected.
+- Infinite and NaN prices are rejected.
 - Calculation days must be a positive integer.
 
-The token counter validates that its input is a string.
+### Token Counter Validation
 
-These checks help prevent invalid values from producing misleading results.
+- Input text must be a string.
+- Invalid text types raise a clear `TypeError`.
 
 ## 13. Limitations
 
 1. Token counts use `cl100k_base`, which may differ from other model tokenizers.
-2. Words-per-token is an approximate metric.
-3. The synthetic page is created by repeating a sample passage 20 times.
+2. Words-per-token is an approximate metric, especially for multilingual text and JSON.
+3. The synthetic page is generated by repeating a sample passage 20 times.
 4. API cost estimates depend on configured input and output prices.
 5. Actual provider pricing may change.
-6. Model names and context-window specifications must be verified.
+6. Model names and context-window specifications require verification.
 7. Model comparisons are not based on live benchmark testing.
 8. The project does not make actual LLM API calls.
-9. On-premise model deployment requires suitable hardware and infrastructure.
-10. Statement coverage does not guarantee complete functional correctness.
+9. On-premise deployment requires suitable hardware and infrastructure.
+10. Full statement and branch coverage does not guarantee complete functional correctness.
 
 ## 14. Fairness and Responsible AI
 
 LLM deployment should consider fairness, privacy, security, and reliability.
 
 - Model outputs can contain incorrect or biased information.
-- Language performance may vary between languages.
+- Language performance may vary between different languages.
 - Sensitive personal and business information should be protected.
 - Human review should be used for high-impact decisions.
 - Models should be evaluated using representative datasets.
-- Model licensing and deployment requirements should be checked before implementation.
+- Licensing and deployment requirements should be checked before implementation.
+- Cost and performance should not be the only criteria for selecting a model.
 
 The recommendations in this project are technical starting points, not guarantees of model suitability.
 
 ## 15. Future Improvements
 
 - Verify and update model names, IDs, and official documentation links.
-- Use verified provider pricing instead of illustrative fixed prices.
+- Replace illustrative prices with verified provider pricing.
 - Add model-specific tokenizers.
-- Add tests for more edge cases and failure scenarios.
-- Measure branch coverage in addition to statement coverage.
+- Test additional edge cases and failure scenarios.
 - Compare actual model response quality and latency.
-- Add charts for token consumption and cost analysis.
-- Add larger multilingual text samples.
-- Add automated GitHub Actions testing.
-- Add configurable context-window limits.
+- Add visual charts for token consumption and cost analysis.
+- Add more multilingual text samples.
+- Introduce configurable context-window limits.
+- Add GitHub Actions for automatic testing on every push.
+- Generate HTML coverage reports.
 
 ## 16. Author and GitHub Repository
 
@@ -479,8 +510,6 @@ The recommendations in this project are technical starting points, not guarantee
 **Project Repository:** [Week 4 Assessment – Task 1: Models, Tokens and Cost](https://github.com/kalyanasundar66/Week4_Assessment-Task-1-Models-Tokens-and-Cost)
 
 **Primary Technologies:** Python, Pandas, tiktoken, Pytest.
-
----
 
 ## 17. Project Completion Summary
 
@@ -492,8 +521,17 @@ The recommendations in this project are technical starting points, not guarantee
 | 8K and 128K context checking | Completed |
 | Public and private model recommendations | Completed |
 | Automated unit tests | 28 passed |
-| Test coverage measurement | 100% statement coverage |
+| Statement coverage | 100% |
+| Branch coverage | 100% |
 | CSV and JSON result generation | Completed |
 | GitHub push | Completed |
 
-**Final Project Status:** All five application modules execute successfully. All 28 automated tests passed, and the latest coverage report shows 100% statement coverage across the `src` package.
+### Final Project Status
+
+All five application modules execute successfully.
+
+All 28 automated tests passed, with 100% statement coverage and 100% branch coverage across the measured `src` package.
+
+Token, cost, and context-checking results are generated and saved in the `results/` directory.
+
+**Project implementation and automated testing completed successfully.**
