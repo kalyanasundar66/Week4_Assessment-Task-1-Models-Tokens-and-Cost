@@ -1,0 +1,8 @@
+{
+    "daily_input_tokens": 1500000,
+    "daily_output_tokens": 400000,
+    "monthly_input_tokens": 45000000,
+    "monthly_output_tokens": 12000000,
+    "daily_cost_usd": 1.175,
+    "monthly_cost_usd": 35.25
+}
