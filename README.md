@@ -1,3 +1,5 @@
+
+
 # Models, Tokens and Cost Analysis
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
@@ -31,32 +33,29 @@ The project is developed using Python and includes automated unit tests with pyt
 
 ### 2.1 LLM Family Comparison
 
-The project compares four LLM families:
+The project compares four major LLM families and their representative models.
 
-| LLM Family | Provider | Representative Model |
-|---|---|---|
-| GPT | OpenAI | GPT-6 Luna |
-| Claude | Anthropic | Claude Opus 5.5 |
-| Llama | Meta | Llama 4 Scout |
-| Gemini | Google | Gemini 3.8 Flash |
+| LLM Family | Owner | Representative Model | Model ID / Deployment | Weights | Context Window | Strengths | Official Source |
+|---|---|---|---|---|---|---|---|
+| GPT | OpenAI | GPT-6 Luna | `gpt-6-luna` | Closed | 1,050,000 tokens | Cost-sensitive workloads, API integration, tool calling | [OpenAI Models](https://developers.openai.com/api/docs/models) |
+| Claude | Anthropic | Claude Opus 5.6 | `claude-opus-5-6` | Closed | 1,000,000 tokens | Long-running agentic coding and knowledge work | [Anthropic Models](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
+| Llama | Meta | Llama 4 Scout | Deployment ID depends on runtime | Open-weight | 10M tokens | Multimodal text and image understanding, long-context processing, local deployment | [Meta Llama 4](https://dev.meta.ai/llama/docs/model-cards-and-prompt-formats/llama4) |
+| Gemini | Google | Gemini 3.8 Flash | `gemini-3.8-flash` | Closed | 1,048,576 tokens | Agentic workflows, coding, interactive video understanding | [Google Gemini](https://docs.cloud.google.com/gemini/platform/models/gemini-3-8-flash) |
 
-The comparison includes:
+**Comparison considerations:**
 
-- Model provider and family.
-- Representative model name.
-- Model identifier or deployment information.
-- Open-weight or closed-model classification.
-- Context-window information.
-- Main strengths.
-- Official documentation or reference links.
+- GPT: Closed-weight model family from OpenAI.
+- Claude: Closed-weight model family from Anthropic.
+- Llama: Meta's open-weight model family, supporting self-managed deployment subject to licensing and infrastructure requirements.
+- Gemini: Closed-weight model family from Google.
 
-**Note:** Model identifiers, availability and specifications can change. Refer to the linked official provider documentation before making production deployment decisions.
+**Note:** Model identifiers, availability, context windows and capabilities can change. The values shown are the specifications recorded in the project's comparison module. Verify the linked provider documentation before making production deployment decisions.
 
 ### 2.2 Token Counting
 
 The project uses the `tiktoken` Python library to calculate token counts.
 
-Tokenizer configuration:
+**Tokenizer configuration:**
 
 - Encoding: `cl100k_base`
 - Tokenization method: `encode_ordinary()`
@@ -70,17 +69,19 @@ Five types of sample text are evaluated:
 4. JSON
 5. Tamil
 
-Example results:
+**Token-counting results:**
 
-| Text Type | Words | Tokens |
-|---|---:|---:|
-| Sentence | 12 | 14 |
-| Paragraph | 37 | 43 |
-| Synthetic Page | 740 | 841 |
-| JSON | 14 | 41 |
-| Tamil | 6 | 72 |
+| Text Type | Words | Tokens | Words per Token |
+|---|---:|---:|---:|
+| Sentence | 12 | 14 | 0.857 |
+| Paragraph | 37 | 43 | 0.860 |
+| Synthetic Page | 740 | 841 | 0.880 |
+| JSON | 14 | 41 | 0.341 |
+| Tamil | 6 | 72 | 0.083 |
 
 The results demonstrate that token counts depend on the text and tokenizer. Words and tokens are not equivalent.
+
+JSON syntax and multilingual text can produce substantially different token-to-word ratios.
 
 **Important:** The `cl100k_base` encoding is used as a consistent comparison tokenizer. It does not necessarily represent the tokenizer used by every model provider.
 
@@ -88,14 +89,14 @@ The results demonstrate that token counts depend on the text and tokenizer. Word
 
 The cost estimator calculates estimated expenses using configurable input and output prices.
 
-Illustrative pricing assumptions:
+**Illustrative pricing assumptions:**
 
 | Token Type | Price per 1 Million Tokens |
 |---|---:|
 | Input tokens | $0.10 |
 | Output tokens | $0.50 |
 
-Default usage assumptions:
+**Default usage assumptions:**
 
 - Chats per day: 1,000
 - Input tokens per chat: 1,500
@@ -120,21 +121,21 @@ Default usage assumptions:
 
 #### Monthly cost
 
-| Component | Estimated Cost |
-|---|---:|
-| Input | $4.50 |
-| Output | $6.00 |
-| **Total** | **$10.50** |
+| Component | Monthly Token Usage | Estimated Cost |
+|---|---:|---:|
+| Input | 45,000,000 | $4.50 |
+| Output | 12,000,000 | $6.00 |
+| **Total** | **57,000,000** | **$10.50** |
 
 #### Calculation formula
 
 Input cost:
 
-`(Input Tokens / 1,000,000) × Input Price`
+`(Input Tokens / 1,000,000) x Input Price`
 
 Output cost:
 
-`(Output Tokens / 1,000,000) × Output Price`
+`(Output Tokens / 1,000,000) x Output Price`
 
 Total cost:
 
@@ -161,11 +162,13 @@ For each sample, the checker calculates:
 - Percentage of context used.
 - Remaining token capacity.
 
-The evaluation uses the following formula:
+The evaluation uses the following formulas:
 
-`Context Usage (%) = (Tokens Used / Context Limit) × 100`
+`Context Usage (%) = (Tokens Used / Context Limit) x 100`
 
 `Remaining Tokens = max(Context Limit - Tokens Used, 0)`
+
+All five sample texts fit within the four configured comparison scenarios.
 
 The context checker also validates input types and values, rejecting invalid token counts and context limits.
 
@@ -180,15 +183,15 @@ The project provides recommendations for two business scenarios.
 - Recommended model: GPT-6 Luna
 - Deployment: Hosted API
 
-Reasons:
+**Reasons:**
 
-- Hosted API avoids managing model-serving infrastructure.
-- API integration can connect the model to customer-support systems.
-- Tool calling can support ticket lookup and order tracking.
-- Usage can be estimated with configurable pricing assumptions.
-- Knowledge-base integration can support retrieval-augmented responses.
+1. Hosted API avoids managing model-serving infrastructure.
+2. API integration can connect the model to customer-support systems.
+3. Tool calling can support ticket lookup and order tracking.
+4. Usage can be estimated with configurable pricing assumptions.
+5. Knowledge-base integration can support retrieval-augmented responses.
 
-Considerations:
+**Considerations:**
 
 - Verify current provider pricing.
 - Review data privacy and compliance requirements.
@@ -199,15 +202,15 @@ Considerations:
 - Recommended model: Meta Llama 4 Scout
 - Deployment: Self-managed infrastructure
 
-Reasons:
+**Reasons:**
 
-- Open-weight availability supports organization-controlled deployment.
-- Allows customization subject to the applicable model license.
-- Supports multimodal text and image understanding.
-- Can reduce dependence on external model API providers.
-- Can be deployed within controlled infrastructure.
+1. Open-weight availability supports organization-controlled deployment.
+2. Allows customization subject to the applicable model license.
+3. Supports multimodal text and image understanding.
+4. Can reduce dependence on external model API providers.
+5. Can be deployed within controlled infrastructure.
 
-Considerations:
+**Considerations:**
 
 - Requires suitable compute and GPU infrastructure.
 - The organization must manage security and model updates.
@@ -240,32 +243,33 @@ The application is organized into separate Python modules to make the code easie
 
 ```text
 Models-Tokens-and-Cost/
-│
-├── main.py
-│
-├── src/
-│   ├── __init__.py
-│   ├── model_comparison.py
-│   ├── token_counter.py
-│   ├── cost_estimator.py
-│   ├── context_checker.py
-│   └── recommendations.py
-│
-├── tests/
-│   ├── test_context_checker.py
-│   ├── test_cost_estimator.py
-│   ├── test_entry_points.py
-│   ├── test_model_comparison.py
-│   ├── test_recommendations.py
-│   └── test_token_counter.py
-│
-├── results/
-│   ├── context_results.csv
-│   └── cost_results.json
-│
-├── .gitignore
-├── requirements.txt
-└── README.md
+|
+|-- main.py
+|
+|-- src/
+|   |-- __init__.py
+|   |-- model_comparison.py
+|   |-- token_counter.py
+|   |-- cost_estimator.py
+|   |-- context_checker.py
+|   |-- recommendations.py
+|
+|-- tests/
+|   |-- test_context_checker.py
+|   |-- test_cost_estimator.py
+|   |-- test_entry_points.py
+|   |-- test_model_comparison.py
+|   |-- test_recommendations.py
+|   |-- test_token_counter.py
+|
+|-- results/
+|   |-- token_results.csv
+|   |-- context_results.csv
+|   |-- cost_results.json
+|
+|-- .gitignore
+|-- requirements.txt
+|-- README.md
 ```
 
 ### Module Description
@@ -415,7 +419,7 @@ python -m pytest tests/test_recommendations.py -v
 
 ## 8. Test Results and Code Coverage
 
-The final automated test execution produced the following results:
+The completed automated test execution produced the following results:
 
 | Metric | Result |
 |---|---:|
@@ -465,6 +469,15 @@ The HTML report provides detailed coverage information for individual source fil
 ## 9. Output Files
 
 The application saves its results in the `results/` directory.
+
+### token_results.csv
+
+Contains token-counting results, including:
+
+- Text type.
+- Word count.
+- Token count.
+- Words-per-token ratio.
 
 ### context_results.csv
 
@@ -536,7 +549,7 @@ The Models, Tokens and Cost Analysis project demonstrates how LLM selection, tok
 
 The project provides a modular Python implementation for comparing model families, measuring token usage, estimating expenses and evaluating deployment scenarios.
 
-Automated testing validates the core functionality, with the final test run achieving:
+Automated testing validates the core functionality, with the completed test run achieving:
 
 - 46 successful tests.
 - 100% statement coverage.
@@ -553,8 +566,6 @@ The project establishes a foundation for understanding and planning the practica
 https://github.com/kalyanasundar66/Week4_Assessment-Task-1-Models-Tokens-and-Cost
 
 **Branch:** `main`
-
-**Latest Commit:** `afd45dc`
 
 **Project:** Models, Tokens and Cost Analysis
 
